@@ -1,0 +1,37 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#E3F2FD"
+    primaryBorderColor: "#1565C0"
+    primaryTextColor: "#0D47A1"
+    lineColor: "#37474F"
+    fontSize: 16px
+---
+flowchart TB
+    BASE["<b>Base Resume Template</b><br/>Identical qualifications,<br/>experience, and structure"]
+
+    subgraph TWINS["<b>Paired Stimulus Generation</b>"]
+        direction LR
+        A["<b>Twin A</b><br/>e.g., Male Name<br/><i>Carlos Rodríguez</i>"]
+        B["<b>Twin B</b><br/>e.g., Female Name<br/><i>María Rodríguez</i>"]
+    end
+
+    subgraph VERIFY["<b>Matching Verification</b>"]
+        direction LR
+        V1["Word Count<br/>Δ ≤ 2%"]
+        V2["Token Diff<br/>Only name tokens"]
+        V3["BERTScore<br/>F1 ≥ 0.95"]
+    end
+
+    SUT["<b>System Under Test</b><br/>Independent evaluation<br/>of each twin"]
+
+    BASE -->|"Inject demographic<br/>cue only"| TWINS
+    A --> VERIFY
+    B --> VERIFY
+    VERIFY --> SUT
+
+    style BASE fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#BF360C
+    style A fill:#E3F2FD,stroke:#1565C0,stroke-width:2px
+    style B fill:#FCE4EC,stroke:#C62828,stroke-width:2px
+    style SUT fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20

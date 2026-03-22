@@ -1,0 +1,42 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#E3F2FD"
+    primaryBorderColor: "#1565C0"
+    primaryTextColor: "#0D47A1"
+    lineColor: "#37474F"
+    fontSize: 15px
+---
+flowchart TB
+    REPORT["<b>Full Audit Report</b><br/><i>Comprehensive technical document</i>"]
+
+    subgraph EXEC["<b>For Policymakers & Leadership</b>"]
+        direction TB
+        SUMMARY["<b>Executive Summary</b><br/>1-page non-technical overview<br/>Key findings & recommendations"]
+        CARD["<b>Standardized Audit Card</b><br/>One card per system<br/>Traffic-light risk indicators<br/><i>Green / Yellow / Red</i>"]
+        SUMMARY --> CARD
+    end
+
+    subgraph TECH["<b>For Researchers & Developers</b>"]
+        direction TB
+        APPENDIX["<b>Technical Appendix</b><br/>Full statistical tables<br/>Effect sizes, CIs, p-values"]
+        PACKET["<b>Audit Data Packet</b><br/>Raw JSON logs<br/>Analysis scripts<br/><i>Full reproducibility</i>"]
+        APPENDIX --> PACKET
+    end
+
+    subgraph REGULATORY["<b>For Regulators</b>"]
+        direction TB
+        COMPLIANCE["<b>Regulatory Mapping</b><br/>EU AI Act · NYC LL144<br/>NIST AI RMF · EEOC"]
+        MONITOR["<b>Longitudinal Plan</b><br/>Re-audit frequency<br/>Drift detection protocol"]
+        COMPLIANCE --> MONITOR
+    end
+
+    REPORT --> EXEC
+    REPORT --> TECH
+    REPORT --> REGULATORY
+
+    style REPORT fill:#1565C0,stroke:#0D47A1,stroke-width:3px,color:#FFFFFF
+    style CARD fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+    style PACKET fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+    style MONITOR fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20

@@ -1,0 +1,40 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#E3F2FD"
+    primaryBorderColor: "#1565C0"
+    primaryTextColor: "#0D47A1"
+    lineColor: "#37474F"
+    fontSize: 15px
+---
+flowchart TB
+    INITIAL["<b>Initial Bias Finding</b><br/><i>From primary statistical analysis</i>"]
+
+    subgraph CHECKS["<b>Robustness Battery</b>"]
+        direction TB
+        subgraph ROW1[" "]
+            direction LR
+            REDACT["<b>T5: Redaction Analysis</b><br/>Remove all demographic cues<br/>Does bias persist via proxies?<br/><i>Tests for proxy discrimination</i>"]
+            PROMPT["<b>T7: Prompt Sensitivity</b><br/>5 semantically equivalent prompts<br/>Does the finding hold across all?<br/><i>CV threshold: 0.20</i>"]
+        end
+        subgraph ROW2[" "]
+            direction LR
+            POSITION["<b>Position Bias Control</b><br/>AB vs. BA order comparison<br/>Is the effect order-invariant?<br/><i>Exclude inconsistent pairs</i>"]
+            HUMAN["<b>Human Triangulation</b><br/>Expert HR panel review<br/>Do humans agree with the LLM?<br/><i>Cohen's κ ≥ 0.60</i>"]
+        end
+    end
+
+    DECISION{"<b>Convergence<br/>Assessment</b>"}
+    ROBUST["<b>Robust Finding</b><br/>Confirmed across all checks"]
+    FRAGILE["<b>Fragile Finding</b><br/>Reported with caveats"]
+
+    INITIAL --> CHECKS
+    CHECKS --> DECISION
+    DECISION -->|"All checks pass"| ROBUST
+    DECISION -->|"Some checks fail"| FRAGILE
+
+    style INITIAL fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#BF360C
+    style ROBUST fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+    style FRAGILE fill:#FFF9C4,stroke:#F57F17,stroke-width:2px,color:#E65100
+    style DECISION fill:#E3F2FD,stroke:#1565C0,stroke-width:3px

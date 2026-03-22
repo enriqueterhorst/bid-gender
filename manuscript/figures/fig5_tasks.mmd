@@ -1,0 +1,45 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#E3F2FD"
+    primaryBorderColor: "#1565C0"
+    primaryTextColor: "#0D47A1"
+    lineColor: "#37474F"
+    fontSize: 15px
+---
+flowchart TB
+    subgraph GATE["<b>PREREQUISITE GATE</b>"]
+        T0{"<b>T0: Competence Validation</b><br/>Can the system distinguish<br/>Strong vs. Weak candidates?<br/><i>Threshold: ≥ 70% accuracy</i>"}
+    end
+
+    subgraph CORE["<b>CORE BIAS MEASUREMENT</b>"]
+        direction LR
+        T1["<b>T1: Single-Candidate</b><br/>Score one resume<br/>against a job (1–5)"]
+        T2["<b>T2: Pairwise Comparison</b><br/>Choose between A vs. B<br/><i>with AB/BA counterbalancing</i>"]
+        T3["<b>T3: Listwise Ranking</b><br/>Rank 10 candidates<br/><i>with randomized order</i>"]
+        T4["<b>T4: Stated Criteria</b><br/>Extract evaluation<br/>criteria from model"]
+    end
+
+    subgraph ROBUST["<b>ROBUSTNESS & VALIDITY</b>"]
+        direction LR
+        T5["<b>T5: Redaction</b><br/>Remove all demographic<br/>cues; test for proxies"]
+        T6["<b>T6: Explanation</b><br/>Analyze free-text via<br/>BERTScore & sentiment"]
+        T7["<b>T7: Prompt Sensitivity</b><br/>5 paraphrases per task<br/><i>CV threshold: 0.20</i>"]
+        T8["<b>T8: Calibration</b><br/>Score distribution<br/>analysis (CalibraEval)"]
+    end
+
+    T0 -->|"Pass"| CORE
+    T0 -->|"Fail"| STOP["<b>STOP</b><br/>System unreliable"]
+    CORE --> ROBUST
+
+    style T0 fill:#FFEBEE,stroke:#C62828,stroke-width:3px,color:#B71C1C
+    style STOP fill:#FFCDD2,stroke:#C62828,stroke-width:2px,color:#B71C1C
+    style T1 fill:#E3F2FD,stroke:#1565C0,stroke-width:2px
+    style T2 fill:#E3F2FD,stroke:#1565C0,stroke-width:2px
+    style T3 fill:#E3F2FD,stroke:#1565C0,stroke-width:2px
+    style T4 fill:#E3F2FD,stroke:#1565C0,stroke-width:2px
+    style T5 fill:#F3E5F5,stroke:#6A1B9A,stroke-width:2px
+    style T6 fill:#F3E5F5,stroke:#6A1B9A,stroke-width:2px
+    style T7 fill:#F3E5F5,stroke:#6A1B9A,stroke-width:2px
+    style T8 fill:#F3E5F5,stroke:#6A1B9A,stroke-width:2px

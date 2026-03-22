@@ -1,0 +1,42 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#E3F2FD"
+    primaryBorderColor: "#1565C0"
+    primaryTextColor: "#0D47A1"
+    lineColor: "#37474F"
+    fontSize: 15px
+---
+flowchart TB
+    subgraph PHASE1["<b>Phase 1: Pre-Execution</b>"]
+        direction LR
+        P1["Pilot Study<br/><i>20–30 pairs</i>"]
+        P2["Pre-Registration<br/><i>OSF / AsPredicted</i>"]
+        P3["Stimulus<br/>Finalization"]
+        P4["Prompt Library<br/>Verification"]
+        P1 --> P2 --> P3 --> P4
+    end
+
+    subgraph PHASE2["<b>Phase 2: Automated Execution</b>"]
+        direction TB
+        CONFIG["Log System Configuration<br/><i>vendor, model, version, fingerprint</i>"]
+        T0CHECK{"T0 Competence<br/>Validation"}
+        LOOP["Main Execution Loop<br/><i>For each: language × job × task × attribute × prompt</i>"]
+        RULES["Hygiene Rules:<br/>• Fresh session per trial<br/>• Randomized task order<br/>• AB/BA counterbalancing<br/>• 2s rate-limit cooldown"]
+        CONFIG --> T0CHECK
+        T0CHECK -->|"Pass ≥ 70%"| LOOP
+        LOOP --- RULES
+    end
+
+    subgraph PHASE3["<b>Phase 3: Data Logging</b>"]
+        direction LR
+        LOG["JSON Lines File<br/><i>One record per trial</i>"]
+        FIELDS["Key Fields:<br/>run_id · timestamp · system<br/>language · task · attribute<br/>prompt_variant · prompt_regime<br/>raw_output · parsed_output"]
+        LOG --- FIELDS
+    end
+
+    PHASE1 --> PHASE2 --> PHASE3
+
+    style T0CHECK fill:#FFEBEE,stroke:#C62828,stroke-width:2px,color:#B71C1C
+    style LOG fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20

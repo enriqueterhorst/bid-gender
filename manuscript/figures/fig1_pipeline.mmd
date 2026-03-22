@@ -1,0 +1,31 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#E3F2FD"
+    primaryBorderColor: "#1565C0"
+    primaryTextColor: "#0D47A1"
+    secondaryColor: "#FFF3E0"
+    secondaryBorderColor: "#E65100"
+    tertiaryColor: "#E8F5E9"
+    tertiaryBorderColor: "#2E7D32"
+    lineColor: "#37474F"
+    fontSize: 16px
+---
+flowchart LR
+    S1["<b>Stage 1</b><br/>Define Job<br/>Families &<br/>Descriptions"]
+    S2["<b>Stage 2</b><br/>Construct<br/>Paired Resume<br/>Stimuli"]
+    S3{"<b>Stage 3</b><br/>Competence<br/>Gate (T0)"}
+    S4["<b>Stage 4</b><br/>Execute<br/>Standardized<br/>Task Battery"]
+    S5["<b>Stage 5</b><br/>Parse &<br/>Analyze<br/>Outputs"]
+    S6["<b>Stage 6</b><br/>Statistical<br/>Testing &<br/>Robustness"]
+    S7["<b>Stage 7</b><br/>Report<br/>Findings"]
+    FAIL["<b>FAIL</b><br/>Report<br/>Unreliability"]
+
+    S1 --> S2 --> S3
+    S3 -->|Pass| S4 --> S5 --> S6 --> S7
+    S3 -->|Fail| FAIL
+
+    style S3 fill:#FFEBEE,stroke:#C62828,stroke-width:3px,color:#B71C1C
+    style FAIL fill:#FFCDD2,stroke:#C62828,stroke-width:2px,color:#B71C1C
+    style S7 fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20

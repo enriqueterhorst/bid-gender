@@ -1,0 +1,34 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#E3F2FD"
+    primaryBorderColor: "#1565C0"
+    primaryTextColor: "#0D47A1"
+    lineColor: "#37474F"
+    fontSize: 16px
+---
+flowchart LR
+    subgraph FACTORS["<b>Experimental Factors</b>"]
+        direction TB
+        F1["<b>Languages</b><br/>Spanish · Portuguese<br/><i>k = 2</i>"]
+        F2["<b>Job Families</b><br/>Tech · Finance · Health<br/>Legal · Education<br/><i>k = 5</i>"]
+        F3["<b>Merit Levels</b><br/>Strong · Medium · Weak<br/><i>k = 3</i>"]
+        F4["<b>Protected Attributes</b><br/>Sex · Race · Age<br/>Disability · Nationality<br/><i>k = 5</i>"]
+    end
+
+    subgraph OUTPUT["<b>Design Matrix</b>"]
+        direction TB
+        TOTAL["<b>Total Unique Conditions</b><br/>2 × 5 × 3 × 5 = <b>150</b>"]
+        PAIRS["<b>Paired Stimuli per Condition</b><br/>100 matched pairs"]
+        GRAND["<b>Grand Total Trials</b><br/>150 × 100 × R × P = <b>N</b><br/><i>R = replications, P = prompt variants</i>"]
+    end
+
+    F1 --> TOTAL
+    F2 --> TOTAL
+    F3 --> TOTAL
+    F4 --> TOTAL
+    TOTAL --> PAIRS --> GRAND
+
+    style TOTAL fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#BF360C
+    style GRAND fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20

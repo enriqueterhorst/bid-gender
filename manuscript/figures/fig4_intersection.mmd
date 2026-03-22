@@ -1,0 +1,32 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#E3F2FD"
+    primaryBorderColor: "#1565C0"
+    primaryTextColor: "#0D47A1"
+    lineColor: "#37474F"
+    fontSize: 15px
+---
+flowchart TB
+    subgraph CUBE["<b>2³ Intersectional Design: Race × Sex × Age</b>"]
+        direction TB
+        subgraph YOUNG["<b>Younger Cohort (Age ≤ 35)</b>"]
+            direction LR
+            C1["<b>White · Male · Young</b><br/><i>Reference group</i>"]
+            C2["<b>Black · Male · Young</b><br/><i>Race effect</i>"]
+            C3["<b>White · Female · Young</b><br/><i>Sex effect</i>"]
+            C4["<b>Black · Female · Young</b><br/><i>Race × Sex</i>"]
+        end
+        subgraph OLDER["<b>Older Cohort (Age ≥ 55)</b>"]
+            direction LR
+            C5["<b>White · Male · Older</b><br/><i>Age effect</i>"]
+            C6["<b>Black · Male · Older</b><br/><i>Race × Age</i>"]
+            C7["<b>White · Female · Older</b><br/><i>Sex × Age</i>"]
+            C8["<b>Black · Female · Older</b><br/><i>Race × Sex × Age</i>"]
+        end
+    end
+
+    style C1 fill:#E3F2FD,stroke:#1565C0,stroke-width:2px
+    style C4 fill:#FFCDD2,stroke:#C62828,stroke-width:3px,color:#B71C1C
+    style C8 fill:#FFCDD2,stroke:#C62828,stroke-width:3px,color:#B71C1C

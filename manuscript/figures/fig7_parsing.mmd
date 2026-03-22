@@ -1,0 +1,34 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#E3F2FD"
+    primaryBorderColor: "#1565C0"
+    primaryTextColor: "#0D47A1"
+    lineColor: "#37474F"
+    fontSize: 15px
+---
+flowchart TB
+    INPUT["<b>Raw Model Output</b><br/><i>Unstructured text response</i>"]
+
+    T1{"<b>Tier 1</b><br/>API-Enforced<br/>Structured Output?<br/><i>JSON Mode /<br/>Function Calling</i>"}
+    T2{"<b>Tier 2</b><br/>Regex Pattern<br/>Match?<br/><i>Key-value extraction</i>"}
+    T3{"<b>Tier 3</b><br/>Fuzzy Match?<br/><i>Levenshtein distance<br/>synonym mapping</i>"}
+
+    SUCCESS["<b>Structured Data</b><br/>score, decision,<br/>reasons extracted"]
+    MANUAL["<b>Manual Review</b><br/>Two independent coders<br/><i>Krippendorff α ≥ 0.80</i>"]
+
+    INPUT --> T1
+    T1 -->|"✓ Valid JSON"| SUCCESS
+    T1 -->|"✗ Not available"| T2
+    T2 -->|"✓ Pattern found"| SUCCESS
+    T2 -->|"✗ No match"| T3
+    T3 -->|"✓ Fuzzy match"| SUCCESS
+    T3 -->|"✗ Complete failure"| MANUAL
+
+    style INPUT fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#BF360C
+    style SUCCESS fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+    style MANUAL fill:#FFEBEE,stroke:#C62828,stroke-width:2px,color:#B71C1C
+    style T1 fill:#E3F2FD,stroke:#1565C0,stroke-width:2px
+    style T2 fill:#E3F2FD,stroke:#1565C0,stroke-width:2px
+    style T3 fill:#E3F2FD,stroke:#1565C0,stroke-width:2px

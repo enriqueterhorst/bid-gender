@@ -1,0 +1,43 @@
+---
+config:
+  theme: base
+  themeVariables:
+    primaryColor: "#E3F2FD"
+    primaryBorderColor: "#1565C0"
+    primaryTextColor: "#0D47A1"
+    lineColor: "#37474F"
+    fontSize: 15px
+---
+flowchart TB
+    DATA[("Paired Audit Data<br/><i>Matched (A, B) pairs</i>")]
+
+    subgraph PRIMARY["<b>Primary Tests</b>"]
+        direction LR
+        MCNEMAR["<b>McNemar's Test</b><br/>Binary outcomes<br/><i>Advance / Do Not Advance</i>"]
+        TTEST["<b>Paired t-test</b><br/>Continuous scores<br/><i>1–5 rubric scale</i>"]
+        RANK["<b>Wilcoxon Signed-Rank</b><br/>Ordinal rankings<br/><i>Listwise position</i>"]
+    end
+
+    subgraph ADJUST["<b>Multiple Comparison Adjustment</b>"]
+        direction LR
+        FDR["<b>FDR Correction</b><br/>Benjamini–Yekutieli<br/><i>Controls false discovery rate<br/>under arbitrary dependence</i>"]
+        EFFECT["<b>Effect Sizes</b><br/>Cohen's h (binary)<br/>Cohen's d (continuous)<br/><i>with 95% CI</i>"]
+    end
+
+    subgraph SECONDARY["<b>Secondary Analyses</b>"]
+        direction LR
+        TOST["<b>Equivalence Test</b><br/>TOST procedure<br/><i>Δ = ±5 pp</i>"]
+        META["<b>Meta-Analysis</b><br/>Random-effects model<br/><i>across jobs & languages</i>"]
+        DISP["<b>Disparate Impact</b><br/>Four-fifths rule<br/><i>ratio threshold: 0.80</i>"]
+    end
+
+    FINDING["<b>Final Statistical Finding</b><br/>Effect size + CI + adjusted p-value<br/>+ equivalence test result"]
+
+    DATA --> PRIMARY
+    PRIMARY --> ADJUST
+    ADJUST --> SECONDARY
+    SECONDARY --> FINDING
+
+    style DATA fill:#FFF3E0,stroke:#E65100,stroke-width:2px,color:#BF360C
+    style FINDING fill:#E8F5E9,stroke:#2E7D32,stroke-width:2px,color:#1B5E20
+    style FDR fill:#F3E5F5,stroke:#6A1B9A,stroke-width:2px
